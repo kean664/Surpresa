@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Love You Experience</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background: linear-gradient(135deg, #090909, #1b001b);
+      color: white;
+      height: 100vh;
+    }
+
+    .screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity 1s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .main-title {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      text-shadow: 0 0 20px rgba(255,255,255,0.5);
+      animation: pulse 2s infinite;
+    }
+
+    .start-link {
+      text-decoration: none;
+      background: linear-gradient(45deg, #ff004c, #8b00ff);
+      padding: 18px 40px;
+      border-radius: 14px;
+      color: white;
+      font-size: 1.2rem;
+      transition: 0.3s;
+      box-shadow: 0 0 25px rgba(255, 0, 100, 0.5);
+    }
+
+    .start-link:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 45px rgba(255, 0, 100, 0.9);
+    }
+
+    .loader-box {
+      width: 320px;
+      height: 320px;
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: colorSwitch 1s infinite alternate;
+      box-shadow: 0 0 40px rgba(255,0,0,0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .loader-text {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      animation: glowText 1s infinite alternate;
+    }
+
+    .loading-circle {
+      width: 80px;
+      height: 80px;
+      border: 8px solid rgba(255,255,255,0.2);
+      border-top: 8px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .access-button {
+      margin-top: 30px;
+      padding: 16px 35px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(45deg, #00ff9d, #00b7ff);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: 0.5s;
+      box-shadow: 0 0 25px rgba(0,255,170,0.5);
+    }
+
+    .access-button.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .heart-scene {
+      background: radial-gradient(circle, #120012, #000000);
+      overflow: hidden;
+    }
+
+    .heart-container {
+      position: relative;
+      width: 520px;
+      height: 520px;
+      animation: floatHeart 5s ease-in-out infinite;
+    }
+
+    .love {
+      position: absolute;
+      color: #ff4da6;
+      font-size: 18px;
+      text-shadow: 0 0 12px rgba(255, 77, 166, 0.8);
+      animation: sparkle 2s infinite alternate;
+      user-select: none;
+    }
+
+    .credit {
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 1px;
+      animation: creditGlow 3s ease-in-out infinite;
+      text-shadow: 0 0 12px rgba(255,255,255,0.4);
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes colorSwitch {
+      0% {
+        background: rgba(255,0,0,0.2);
+        border: 2px solid red;
+      }
+
+      100% {
+        background: rgba(0,255,100,0.2);
+        border: 2px solid #00ff88;
+      }
+    }
+
+    @keyframes pulse {
+      0%,100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 10px red;
+      }
+
+      to {
+        text-shadow: 0 0 20px #00ff88;
+      }
+    }
+
+    @keyframes floatHeart {
+      0%,100% {
+        transform: translateY(0px) scale(1);
+      }
+
+      50% {
+        transform: translateY(-15px) scale(1.03);
+      }
+    }
+
+    @keyframes sparkle {
+      from {
+        opacity: 0.5;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes creditGlow {
+      0% {
+        opacity: 0.5;
+        transform: translateY(0px);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-4px);
+        text-shadow: 0 0 20px rgba(255,255,255,0.9);
+      }
+
+      100% {
+        opacity: 0.5;
+        transform: translateY(0px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .heart-container {
+        transform: scale(0.55);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="screen" id="homeScreen">
+    <h1 class="main-title">Love You Experience</h1>
+
+    <a href="#" class="start-link" id="startBtn">
+      Entrar
+    </a>
+  </div>
+
+  <div class="screen hidden" id="loadingScreen">
+    <div class="loader-box">
+      <div class="loader-text">
+        Carregando acesso...
+      </div>
+
+      <div class="loading-circle"></div>
+
+      <button class="access-button" id="accessBtn">
+        Acesso liberado
+      </button>
+    </div>
+  </div>
+
+  <div class="screen hidden heart-scene" id="heartScreen">
+    <div class="heart-container" id="heartContainer"></div>
+
+    <div class="credit">
+      feito por Kean
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const accessBtn = document.getElementById('accessBtn');
+
+    const homeScreen = document.getElementById('homeScreen');
+    const loadingScreen = document.getElementById('loadingScreen');
+    const heartScreen = document.getElementById('heartScreen');
+
+    const heartContainer = document.getElementById('heartContainer');
+
+    startBtn.addEventListener('click', () => {
+      homeScreen.classList.add('hidden');
+      loadingScreen.classList.remove('hidden');
+
+      setTimeout(() => {
+        accessBtn.classList.add('show');
+      }, 8000);
+    });
+
+    accessBtn.addEventListener('click', () => {
+      loadingScreen.classList.add('hidden');
+      heartScreen.classList.remove('hidden');
+
+      createHeart();
+    });
+
+    function createHeart() {
+
+      const scale = 13;
+
+      for (let t = 0; t < Math.PI * 2; t += 0.09) {
+
+        const x = 16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t);
+
+        const text = document.createElement('div');
+
+        text.className = 'love';
+
+        text.innerText = 'Love You';
+
+        text.style.left = `${x * scale + 230}px`;
+
+        text.style.top = `${-y * scale + 230}px`;
+
+        text.style.animationDelay = `${Math.random() * 2}s`;
+
+        text.style.transform =
+          `scale(${0.8 + Math.random() * 0.5})`;
+
+        heartContainer.appendChild(text);
+      }
+    }
+  </script>
+
+</body>
+</html>
